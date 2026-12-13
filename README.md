@@ -151,12 +151,9 @@ Open [Master_Battery_Health_RUL_Day08_to_Day26.ipynb](Master_Battery_Health_RUL_
 
 ```tree
 ├── Charts/
-│   ├── Final_PPT_Images/            # 18 curated, authentic project visual figures
-│   └── (30+ publication plots)
+│   └── Final_PPT_Images/            # 18 curated, authentic project visual figures
 ├── day_wise_notebooks/              # Daily modular research deliverables (Day 08 to Day 26)
 ├── ppt/                             # Milestone presentation slide decks (PDF)
-├── presentation_beamer/             # Complete 25-slide LaTeX Beamer presentation
-│   └── battery_prognostics_presentation.tex
 ├── reports/
 │   └── Day27_Final_Presentation.md  # Comprehensive presentation narrative & script
 ├── src/                             # Production data loaders, features, and model zoo
