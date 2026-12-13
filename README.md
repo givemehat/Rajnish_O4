@@ -113,8 +113,8 @@ In initial prognostics evaluations, aggregate test RUL produced a negative $R^2$
 
 ### 1. Clone & Install Dependencies
 ```bash
-git clone https://github.com/givemehat/Internship-Project.git
-cd Internship-Project
+git clone https://github.com/givemehat/Rajnish_O4.git
+cd Rajnish_O4
 pip install -r requirements.txt
 ```
 
@@ -154,7 +154,6 @@ Open [Master_Battery_Health_RUL_Day08_to_Day26.ipynb](Master_Battery_Health_RUL_
 │   ├── Final_PPT_Images/            # 18 curated, authentic project visual figures
 │   └── (30+ publication plots)
 ├── day_wise_notebooks/              # Daily modular research deliverables (Day 08 to Day 26)
-├── hierarchical_notebooks/          # Weekly milestone structured notebooks
 ├── ppt/                             # Milestone presentation slide decks (PDF)
 ├── presentation_beamer/             # Complete 25-slide LaTeX Beamer presentation
 │   └── battery_prognostics_presentation.tex
