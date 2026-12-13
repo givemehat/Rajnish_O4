@@ -4,7 +4,6 @@
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-EE4C2C.svg?style=flat&logo=pytorch)](https://pytorch.org)
 [![ONNX Runtime](https://img.shields.io/badge/ONNX%20Runtime-Sub--0.4ms-005CED.svg?logo=onnx)](https://onnxruntime.ai)
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB.svg?style=flat&logo=python)](https://python.org)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![NASA Dataset](https://img.shields.io/badge/Dataset-NASA%20PCoE%20(34%20Cells)-orange.svg)](https://data.nasa.gov/)
 
 An end-to-end, publication-grade deep learning framework for **Battery State of Health (SOH)** estimation and **Remaining Useful Life (RUL)** prognostics on multi-thermal lithium-ion battery operational degradation cycles.
@@ -118,31 +117,7 @@ cd Rajnish_O4
 pip install -r requirements.txt
 ```
 
-### 2. Run Edge Inference Demo (<1 second)
-```bash
-python quickstart_inference.py
-```
-**Expected Output:**
-```text
-======================================================================
-BATTERY HEALTH & RUL PROGNOSTICS — EDGE INFERENCE ENGINE
-======================================================================
-Input Early-Window Feature Vector (First 500s of discharge):
-  • R_est (Ohm)        : 0.0425
-  • dV/dt (V/s)        : -0.0012
-  • dT/dt (C/s)        : 0.0034
-  • V_mean (V)         : 3.8542
-  • Ambient (C)        : 24.0000
-
-Inference Output:
-  ★ State of Health (SOH)   : 96.8%
-  ★ Remaining Useful Life   : 113 operational discharge cycles
-  ★ Battery Health Stage    : Stage 1: Healthy (Normal Linear Regime)
-  ★ Edge Forward Latency    : 0.022 ms (Sub-millisecond)
-======================================================================
-```
-
-### 3. Run the Colab Master Suite
+### 2. Run the Colab Master Suite
 Open [Master_Battery_Health_RUL_Day08_to_Day26.ipynb](Master_Battery_Health_RUL_Day08_to_Day26.ipynb) in Google Colab to execute the complete end-to-end 372-cell pipeline.
 
 ---
@@ -157,11 +132,9 @@ Open [Master_Battery_Health_RUL_Day08_to_Day26.ipynb](Master_Battery_Health_RUL_
 ├── reports/
 │   └── Day27_Final_Presentation.md  # Comprehensive presentation narrative & script
 ├── src/                             # Production data loaders, features, and model zoo
-├── quickstart_inference.py          # Standalone edge inference benchmark script
 ├── Master_Battery_Health_RUL_Day08_to_Day26.ipynb  # Unified 372-cell master notebook
 ├── Merged_Battery_SOH_RUL.ipynb     # Merged training & evaluation pipeline
-├── requirements.txt                 # Project dependencies
-└── LICENSE                          # MIT License
+└── requirements.txt                 # Project dependencies
 ```
 
 ---
@@ -172,7 +145,3 @@ Open [Master_Battery_Health_RUL_Day08_to_Day26.ipynb](Master_Battery_Health_RUL_
 - **Affiliation**: Indian Institute of Technology Guwahati (IIT-G)
 - **Programme**: Technology Innovation Hub (TIH), IIT Guwahati Research Internship
 
----
-
-## 📄 License
-This project is licensed under the [MIT License](LICENSE).
