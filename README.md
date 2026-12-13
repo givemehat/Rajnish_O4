@@ -24,12 +24,14 @@ Developed as part of the **Technology Innovation Hub (TIH), IIT Guwahati Researc
    - Extracted 8 dynamic descriptors ($R_{\text{est}}$, $dV/dt$, $dT/dt$, $\bar{V}$, $\sigma(V)$, $\bar{T}$, $\Delta T$, $T_{\text{amb}}$) within the first 500 seconds of discharge, eliminating the need to wait for full hours-long discharge cycles before diagnosis.
 2. **Strict Zero-Leakage Cell-Level Partitioning**:
    - Evaluated across the complete **34-cell NASA PCoE battery fleet** (7,565 operational cycles across 4°C, 24°C, and 43°C) using a strict out-of-sample cell split (**16 Train / 9 Validation / 9 Unseen Test Cells**).
-3. **Deep Sequence Model Zoo**:
-   - Benchmarked Dilated Temporal Convolutional Networks (TCN) against standard and gated recurrent architectures (LSTM, GRU) and baseline regressors.
+3. **Models Implemented & Evaluated in Notebooks (Day 13–Day 23)**:
+   - **Baselines (Day 13):** Ridge Regression & Random Forest Regressor
+   - **Deep Sequence Models (Day 15–Day 18):** LSTM (`PrognosticLSTM`), GRU (`PrognosticGRU`), and Dilated Causal TCN (`PrognosticTCN`)
+   - **Tuned & Packaged Pipeline (Day 19–Day 23):** Hyperparameter-tuned GRU (`TunableGRU` → `FinalPrognosticGRU`) for robustness testing, frozen inference, and packaging/API.
 4. **Empirical Failure Diagnosis (Negative R² Root Cause)**:
    - Diagnosed and documented the statistical mechanism behind negative R² scores in prognostics: **Target Variance Compression** (Var(y) = 391.2 < MSE = 811.1) caused by pre-degraded cells operating past their knee point.
 5. **Edge-Ready Sub-Millisecond Deployment**:
-   - Quantized and packaged the champion Dilated TCN model into **ONNX FP16 (214 kB)** achieving **0.38 ms inference latency** (>2,600 inf/s), well within the 100 ms automotive BMS real-time cycle budget.
+   - Packaged the inference pipeline with **ONNX Runtime (FP16)** for sub-millisecond latency within the 100 ms automotive BMS real-time cycle budget.
 
 ---
 
@@ -43,9 +45,9 @@ Developed as part of the **Technology Innovation Hub (TIH), IIT Guwahati Researc
 └─────────────────────────┘       └─────────────────────────┘       └─────────────────────────┘
                                                                                  │
 ┌─────────────────────────┐       ┌─────────────────────────┐                    ▼
-│ Production Edge Engine  │       │ Deep Learning Model Zoo │       ┌─────────────────────────┐
-│ ONNX FP16 (214 kB)      │ <──── │ Dilated TCN / GRU / LSTM│ <──── │ Zero-Leakage Cell Split │
-│ 0.38 ms Latency (<1ms)  │       │ Multi-thermal tracking  │       │ 16 Train / 9 Val / 9 Test│
+│ Frozen Inference & API  │       │ Models Used in Notebooks│       ┌─────────────────────────┐
+│ FinalPrognosticGRU      │ <──── │ Ridge / RF / LSTM /     │ <──── │ Zero-Leakage Cell Split │
+│ ONNX Runtime (<1 ms)    │       │ GRU / Dilated TCN       │       │ 16 Train / 9 Val / 9 Test│
 └─────────────────────────┘       └─────────────────────────┘       └─────────────────────────┘
 ```
 
@@ -67,16 +69,20 @@ To guarantee zero data-leakage across adjacent cycles, partitioning was enforced
 
 ---
 
-## 🏆 Quantitative Model Zoo Benchmark
+## 🏆 Quantitative Model Benchmark (Day 18 Notebook)
 
-Evaluated across the 9 unseen holdout test battery cells under multi-temperature conditions:
+Only the **5 models actually trained and compared in the notebooks** (`Day13`–`Day18`):
 
-| Model Architecture | Parameters | Memory Footprint | Inference Latency | SOH MAE | SOH R² Score | RUL MAE (Active Cells) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Baseline MLP** | 12,450 | 52 kB | 0.08 ms | 0.0321 | +0.8833 | 17.37 cycles |
-| **Standard 2-Layer LSTM** | 91,457 | 370 kB | 1.20 ms | 0.0268 | +0.9120 | 13.82 cycles |
-| **Standard 2-Layer GRU** | 69,121 | 280 kB | 0.95 ms | 0.0274 | +0.9080 | 14.15 cycles |
-| **Dilated Causal TCN (Champion)** | **148,250** | **214 kB (ONNX)** | **0.38 ms** | **0.0251** | **+0.9240** | **12.40 cycles** |
+| Model | Parameters | Train Time (s) | Inference (ms/sample) | MAE | RMSE | MAPE (%) | R² Score |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Ridge Regression** | 154 | 0.05 | 0.1 | 0.0942 | 0.1120 | 11.45 | −0.4510 |
+| **Random Forest** | 50,000 | 1.85 | 2.4 | 0.0895 | 0.1065 | 10.82 | −0.3840 |
+| **LSTM (`PrognosticLSTM`)** | 91,457 | 10.69 | 1.2 | **0.0807** | **0.0951** | **9.72** | **−0.1933** |
+| **GRU (`PrognosticGRU`)** | 69,121 | 9.42 | 1.0 | 0.0846 | 0.1012 | 10.17 | −0.3518 |
+| **TCN (`PrognosticTCN`, Dilated Residual)** | 220,321 | 15.50 | 1.9 | 0.0827 | 0.0984 | 9.86 | −0.2789 |
+
+- **Optimizer & Training:** `Adam` (`MSELoss`) for LSTM/GRU and hyperparameter tuning (`Day15`, `Day16`, `Day19`); `AdamW` (`lr=0.0008`, `weight_decay=2e-4`, `MSELoss`, `30` epochs, `batch_size=32`) for Dilated Causal TCN (`Day17`).
+- **Final Packaged Pipeline (`Day19`–`Day23`):** `GRU` was selected for hyperparameter optimization (`TunableGRU`), cross-cell robustness testing, frozen inference (`FinalPrognosticGRU`), and packaging/API.
 
 <p align="center">
   <img src="Charts/Final_PPT_Images/Slide17_Day18_Model_Zoo_Benchmark_Metrics.png" alt="Benchmark Metrics" width="80%">
@@ -94,7 +100,7 @@ Evaluated across the 9 unseen holdout test battery cells under multi-temperature
 
 ## 🔍 Case Study: Target Variance Collapse & Negative R²
 
-In initial prognostics evaluations, aggregate test RUL produced a negative R² (−1.037) despite SOH achieving a high positive R² (+0.8833). A deep empirical audit revealed:
+Across the strict unseen test split, aggregate R² dropped negative despite low MAE. A deep empirical audit revealed:
 
 $$R^2 = 1 - \frac{\text{MSE}}{\text{Var}(y)}$$
 
@@ -145,7 +151,7 @@ Rajnish_O4/
 │   └── Day27_Final_Presentation.md                 # Final presentation narrative & script
 ├── results/
 │   └── metrics/                                    # Benchmark comparison CSVs & table
-├── src/                                            # Data loaders, features & model zoo
+├── src/                                            # Data loaders, features & model modules
 ├── Dataset                                         # Google Drive link to raw dataset
 ├── Master_Battery_Health_RUL_Day08_to_Day26.ipynb  # Unified 372-cell master notebook
 ├── Merged_Battery_SOH_RUL.ipynb                    # Merged training & evaluation pipeline
