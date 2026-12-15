@@ -161,6 +161,15 @@ Rajnish_O4/
 
 ---
 
+## 📚 References
+
+1. **CBATE-Net (MDPI *Energies*)** — *CBATE-Net: An Accurate Battery Capacity and State-of-Health (SoH) Estimation Tool for Energy Storage Systems* (reports `1.6 ms` median GPU inference latency in PyTorch/CUDA FP32):  
+   https://www.mdpi.com/1996-1073/18/20/5533
+2. **PG-TCN-XGB (PubMed Central / NIH)** — Physics-Guided Temporal Convolutional Network with XGBoost for real-time EV/battery monitoring (reports `1.6 ms` per-sample inference time):  
+   https://pmc.ncbi.nlm.nih.gov/articles/PMC13254058/
+
+---
+
 ## 👥 Authors & Acknowledgments
 
 - **Lead Researcher**: Rajnish Singh ([@givemehat](https://github.com/givemehat))
